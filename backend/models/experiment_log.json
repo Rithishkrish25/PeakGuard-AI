@@ -1,0 +1,39 @@
+[
+  {
+    "trained_at": "2026-12-14T08:21:53.626963+00:00",
+    "model_version": "peakguard-lgbm-v1.0.0",
+    "selected_model": "lightgbm",
+    "models": [
+      {
+        "name": "seasonal_naive_lag96",
+        "mae": 128.27,
+        "rmse": 180.05,
+        "smape": 23.8,
+        "peak_recall": 0.46,
+        "false_alarm_rate": 0.0053,
+        "peak_magnitude_error_kva": 210.96,
+        "peak_events": 50
+      },
+      {
+        "name": "extra_trees",
+        "mae": 14.11,
+        "rmse": 20.9,
+        "smape": 2.36,
+        "peak_recall": 0.66,
+        "false_alarm_rate": 0.0016,
+        "peak_magnitude_error_kva": 56.32,
+        "peak_events": 50
+      },
+      {
+        "name": "lightgbm",
+        "mae": 13.05,
+        "rmse": 19.7,
+        "smape": 2.17,
+        "peak_recall": 0.76,
+        "false_alarm_rate": 0.002,
+        "peak_magnitude_error_kva": 50.67,
+        "peak_events": 50
+      }
+    ]
+  }
+]

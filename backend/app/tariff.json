@@ -1,0 +1,7 @@
+{
+  "demand_charge_inr_per_kva_month": 350,
+  "energy_charge_inr_per_kwh": 7.5,
+  "peak_hour_charge_inr_per_kwh": 9.0,
+  "penalty_note": "Demo assumption: demand above contract demand may attract excess-demand charges; verify current rules before operational use.",
+  "disclaimer": "Editable demo tariff assumptions only. These are NOT official TANGEDCO/TNERC rates."
+}

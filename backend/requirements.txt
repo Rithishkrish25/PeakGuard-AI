@@ -1,0 +1,13 @@
+# Inference-only dependencies (Vercel serverless + Docker runtime).
+# Training/test deps (duckdb, pytest, ...) live in
+# requirements-train.txt. Inference loads the raw LightGBM booster in
+# models/model.txt. LightGBM needs libgomp.so.1, which the Vercel
+# runtime lacks; the entrypoint ships a copy under assets/ instead of
+# pulling in scikit-learn (see _preload_libgomp in app/service.py).
+fastapi==0.168.0
+uvicorn==0.56.0
+pydantic==2.14.4
+python-multipart==0.0.34
+pandas==3.1.2
+numpy==2.5.5
+lightgbm==4.7.0

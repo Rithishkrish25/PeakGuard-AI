@@ -1,0 +1,489 @@
+{
+  "model_version": "peakguard-lgbm-v1.0.0",
+  "trained_at": "2026-12-14T08:21:53.626963+00:00",
+  "explainability_method": "permutation_importance (SHAP not installed; documented fallback)",
+  "split": {
+    "train_start": "2025-01-08T00:00:00+05:30",
+    "train_end": "2025-09-15T14:00:00+05:30",
+    "validation_start": "2025-09-15T14:15:00+05:30",
+    "validation_end": "2025-11-08T06:45:00+05:30",
+    "test_start": "2025-11-08T07:00:00+05:30",
+    "test_end": "2025-12-31T23:45:00+05:30",
+    "strategy": "chronological 70/15/15 time-based split; no shuffling"
+  },
+  "models": [
+    {
+      "name": "seasonal_naive_lag96",
+      "mae": 128.27,
+      "rmse": 180.05,
+      "smape": 23.8,
+      "peak_recall": 0.46,
+      "false_alarm_rate": 0.0053,
+      "peak_magnitude_error_kva": 210.96,
+      "peak_events": 50
+    },
+    {
+      "name": "extra_trees",
+      "mae": 14.11,
+      "rmse": 20.9,
+      "smape": 2.36,
+      "peak_recall": 0.66,
+      "false_alarm_rate": 0.0016,
+      "peak_magnitude_error_kva": 56.32,
+      "peak_events": 50
+    },
+    {
+      "name": "lightgbm",
+      "mae": 13.05,
+      "rmse": 19.7,
+      "smape": 2.17,
+      "peak_recall": 0.76,
+      "false_alarm_rate": 0.002,
+      "peak_magnitude_error_kva": 50.67,
+      "peak_events": 50
+    }
+  ],
+  "selected_model": "lightgbm",
+  "feature_importance": [
+    {
+      "feature": "production_level_pct",
+      "importance": 1.4912
+    },
+    {
+      "feature": "steps_since_looms_start",
+      "importance": 0.0071
+    },
+    {
+      "feature": "lag_1",
+      "importance": 0.0065
+    },
+    {
+      "feature": "steps_since_compressors_start",
+      "importance": 0.0049
+    },
+    {
+      "feature": "steps_since_chillers_start",
+      "importance": 0.003
+    },
+    {
+      "feature": "steps_since_motors_start",
+      "importance": 0.0023
+    },
+    {
+      "feature": "chillers_kw_lag1",
+      "importance": 0.0019
+    },
+    {
+      "feature": "temperature_c",
+      "importance": 0.0012
+    },
+    {
+      "feature": "looms_kw_lag1",
+      "importance": 0.0007
+    },
+    {
+      "feature": "steps_since_pumps_start",
+      "importance": 0.0007
+    },
+    {
+      "feature": "lag_672",
+      "importance": 0.0006
+    },
+    {
+      "feature": "compressors_kw_lag1",
+      "importance": 0.0002
+    },
+    {
+      "feature": "motors_kw_lag1",
+      "importance": 0.0002
+    },
+    {
+      "feature": "lag_4",
+      "importance": 0.0001
+    },
+    {
+      "feature": "hour",
+      "importance": 0.0001
+    },
+    {
+      "feature": "dow",
+      "importance": 0.0001
+    },
+    {
+      "feature": "hour_sin",
+      "importance": 0.0001
+    },
+    {
+      "feature": "pumps_kw_lag1",
+      "importance": 0.0001
+    },
+    {
+      "feature": "others_kw_lag1",
+      "importance": 0.0001
+    },
+    {
+      "feature": "steps_since_others_start",
+      "importance": 0.0001
+    },
+    {
+      "feature": "lag_96",
+      "importance": 0.0
+    },
+    {
+      "feature": "roll_mean_4",
+      "importance": 0.0
+    },
+    {
+      "feature": "roll_mean_96",
+      "importance": 0.0
+    },
+    {
+      "feature": "roll_max_96",
+      "importance": 0.0
+    },
+    {
+      "feature": "roll_mean_672",
+      "importance": -0.0
+    },
+    {
+      "feature": "month",
+      "importance": 0.0
+    },
+    {
+      "feature": "is_weekend_f",
+      "importance": 0.0
+    },
+    {
+      "feature": "is_holiday_f",
+      "importance": 0.0
+    },
+    {
+      "feature": "planned_maintenance_f",
+      "importance": 0.0
+    },
+    {
+      "feature": "hour_cos",
+      "importance": 0.0
+    },
+    {
+      "feature": "dow_sin",
+      "importance": -0.0
+    },
+    {
+      "feature": "dow_cos",
+      "importance": 0.0
+    },
+    {
+      "feature": "month_sin",
+      "importance": 0.0
+    },
+    {
+      "feature": "month_cos",
+      "importance": 0.0
+    },
+    {
+      "feature": "shift_code",
+      "importance": 0.0
+    },
+    {
+      "feature": "humidity_pct",
+      "importance": -0.0
+    },
+    {
+      "feature": "power_factor_lag1",
+      "importance": -0.0
+    },
+    {
+      "feature": "compressor_start",
+      "importance": 0.0
+    },
+    {
+      "feature": "motor_start",
+      "importance": 0.0
+    },
+    {
+      "feature": "loom_start",
+      "importance": 0.0
+    },
+    {
+      "feature": "chiller_start",
+      "importance": 0.0
+    },
+    {
+      "feature": "pump_start",
+      "importance": 0.0
+    },
+    {
+      "feature": "others_start",
+      "importance": 0.0
+    }
+  ],
+  "backtest": [
+    {
+      "date": "2025-11-17",
+      "actual_peak_kva": 1049.3,
+      "predicted_peak_kva": 1037.3,
+      "error_kva": -12.1,
+      "detected": true
+    },
+    {
+      "date": "2025-11-18",
+      "actual_peak_kva": 1001.2,
+      "predicted_peak_kva": 995.6,
+      "error_kva": -5.6,
+      "detected": true
+    },
+    {
+      "date": "2025-11-19",
+      "actual_peak_kva": 1035.2,
+      "predicted_peak_kva": 1009.9,
+      "error_kva": -25.3,
+      "detected": true
+    },
+    {
+      "date": "2025-11-20",
+      "actual_peak_kva": 960.0,
+      "predicted_peak_kva": 992.9,
+      "error_kva": 33.0,
+      "detected": true
+    },
+    {
+      "date": "2025-11-21",
+      "actual_peak_kva": 960.2,
+      "predicted_peak_kva": 983.0,
+      "error_kva": 22.8,
+      "detected": true
+    },
+    {
+      "date": "2025-11-24",
+      "actual_peak_kva": 978.3,
+      "predicted_peak_kva": 1016.6,
+      "error_kva": 38.3,
+      "detected": true
+    },
+    {
+      "date": "2025-11-25",
+      "actual_peak_kva": 968.7,
+      "predicted_peak_kva": 966.3,
+      "error_kva": -2.4,
+      "detected": true
+    },
+    {
+      "date": "2025-11-26",
+      "actual_peak_kva": 985.3,
+      "predicted_peak_kva": 936.2,
+      "error_kva": -49.0,
+      "detected": true
+    },
+    {
+      "date": "2025-11-27",
+      "actual_peak_kva": 1036.6,
+      "predicted_peak_kva": 1011.6,
+      "error_kva": -25.0,
+      "detected": true
+    },
+    {
+      "date": "2025-11-28",
+      "actual_peak_kva": 992.6,
+      "predicted_peak_kva": 981.4,
+      "error_kva": -11.1,
+      "detected": true
+    },
+    {
+      "date": "2025-12-02",
+      "actual_peak_kva": 943.2,
+      "predicted_peak_kva": 930.6,
+      "error_kva": -12.6,
+      "detected": true
+    },
+    {
+      "date": "2025-12-03",
+      "actual_peak_kva": 971.5,
+      "predicted_peak_kva": 970.5,
+      "error_kva": -1.1,
+      "detected": true
+    },
+    {
+      "date": "2025-12-04",
+      "actual_peak_kva": 1016.5,
+      "predicted_peak_kva": 986.3,
+      "error_kva": -30.2,
+      "detected": true
+    },
+    {
+      "date": "2025-12-05",
+      "actual_peak_kva": 920.0,
+      "predicted_peak_kva": 929.1,
+      "error_kva": 9.1,
+      "detected": true
+    },
+    {
+      "date": "2025-12-08",
+      "actual_peak_kva": 1028.0,
+      "predicted_peak_kva": 1009.5,
+      "error_kva": -18.5,
+      "detected": true
+    },
+    {
+      "date": "2025-12-09",
+      "actual_peak_kva": 1011.7,
+      "predicted_peak_kva": 1018.3,
+      "error_kva": 6.6,
+      "detected": true
+    },
+    {
+      "date": "2025-12-10",
+      "actual_peak_kva": 1012.3,
+      "predicted_peak_kva": 977.3,
+      "error_kva": -35.0,
+      "detected": true
+    },
+    {
+      "date": "2025-12-11",
+      "actual_peak_kva": 962.9,
+      "predicted_peak_kva": 935.0,
+      "error_kva": -27.9,
+      "detected": true
+    },
+    {
+      "date": "2025-12-12",
+      "actual_peak_kva": 1037.3,
+      "predicted_peak_kva": 1004.1,
+      "error_kva": -33.2,
+      "detected": true
+    },
+    {
+      "date": "2025-12-15",
+      "actual_peak_kva": 975.0,
+      "predicted_peak_kva": 992.5,
+      "error_kva": 17.5,
+      "detected": true
+    },
+    {
+      "date": "2025-12-16",
+      "actual_peak_kva": 1007.0,
+      "predicted_peak_kva": 1013.0,
+      "error_kva": 5.9,
+      "detected": true
+    },
+    {
+      "date": "2025-12-17",
+      "actual_peak_kva": 991.1,
+      "predicted_peak_kva": 1017.1,
+      "error_kva": 26.0,
+      "detected": true
+    },
+    {
+      "date": "2025-12-19",
+      "actual_peak_kva": 942.1,
+      "predicted_peak_kva": 926.8,
+      "error_kva": -15.4,
+      "detected": true
+    },
+    {
+      "date": "2025-12-22",
+      "actual_peak_kva": 1047.9,
+      "predicted_peak_kva": 994.7,
+      "error_kva": -53.2,
+      "detected": true
+    },
+    {
+      "date": "2025-12-23",
+      "actual_peak_kva": 960.5,
+      "predicted_peak_kva": 966.6,
+      "error_kva": 6.1,
+      "detected": true
+    },
+    {
+      "date": "2025-12-24",
+      "actual_peak_kva": 981.9,
+      "predicted_peak_kva": 991.4,
+      "error_kva": 9.5,
+      "detected": true
+    },
+    {
+      "date": "2025-12-26",
+      "actual_peak_kva": 961.2,
+      "predicted_peak_kva": 969.1,
+      "error_kva": 7.9,
+      "detected": true
+    },
+    {
+      "date": "2025-12-29",
+      "actual_peak_kva": 923.8,
+      "predicted_peak_kva": 921.7,
+      "error_kva": -2.0,
+      "detected": true
+    },
+    {
+      "date": "2025-12-30",
+      "actual_peak_kva": 946.5,
+      "predicted_peak_kva": 940.1,
+      "error_kva": -6.4,
+      "detected": true
+    },
+    {
+      "date": "2025-12-31",
+      "actual_peak_kva": 988.7,
+      "predicted_peak_kva": 909.2,
+      "error_kva": -79.5,
+      "detected": true
+    }
+  ],
+  "anomaly_summary": {
+    "method": "IsolationForest (contamination=0.005) on test period",
+    "count": 26,
+    "examples": [
+      {
+        "timestamp": "2025-11-09T02:30:00+05:30",
+        "load_kva": 258.0,
+        "reason": "IsolationForest outlier vs load/PF/production/temperature pattern"
+      },
+      {
+        "timestamp": "2025-11-09T05:00:00+05:30",
+        "load_kva": 289.7,
+        "reason": "IsolationForest outlier vs load/PF/production/temperature pattern"
+      },
+      {
+        "timestamp": "2025-11-10T14:00:00+05:30",
+        "load_kva": 1008.0,
+        "reason": "IsolationForest outlier vs load/PF/production/temperature pattern"
+      },
+      {
+        "timestamp": "2025-11-16T23:30:00+05:30",
+        "load_kva": 287.6,
+        "reason": "IsolationForest outlier vs load/PF/production/temperature pattern"
+      },
+      {
+        "timestamp": "2025-11-17T06:00:00+05:30",
+        "load_kva": 946.9,
+        "reason": "IsolationForest outlier vs load/PF/production/temperature pattern"
+      },
+      {
+        "timestamp": "2025-11-20T14:00:00+05:30",
+        "load_kva": 960.0,
+        "reason": "IsolationForest outlier vs load/PF/production/temperature pattern"
+      },
+      {
+        "timestamp": "2025-11-21T14:00:00+05:30",
+        "load_kva": 960.2,
+        "reason": "IsolationForest outlier vs load/PF/production/temperature pattern"
+      },
+      {
+        "timestamp": "2025-11-24T14:00:00+05:30",
+        "load_kva": 978.3,
+        "reason": "IsolationForest outlier vs load/PF/production/temperature pattern"
+      }
+    ]
+  },
+  "residual_std_kva": 20.28,
+  "peak_threshold_kva": 900.0,
+  "limitations": [
+    "Trained on synthetic data only; not validated on real meter data.",
+    "One-step-ahead test metrics; recursive 24h/7d forecasts accumulate error.",
+    "Future weather/production in recursive forecast carried from same interval last week.",
+    "Tariff values are editable demo assumptions, not official TANGEDCO/TNERC rates.",
+    "Peak-risk probability is a logistic calibration on predicted load vs threshold using validation residual std, not a trained classifier."
+  ],
+  "duckdb": "stored factory_load + features tables"
+}

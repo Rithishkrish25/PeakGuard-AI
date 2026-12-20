@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{app/**,assets/**,data/synthetic_factory_load.csv,models/model.txt,models/metrics.json,models/features.json,models/experiment_log.json}",
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    {
+      "destination": "/api/index.py",
+      "source": "/(.*)"
+    }
+  ]
+}
