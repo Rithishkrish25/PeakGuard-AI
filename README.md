@@ -129,6 +129,18 @@ demand and tariff values, and re-runs against the live API.
 
 ## Setup
 
+The synthetic dataset ships in three parts
+(`backend/data/synthetic_factory_load.csv.part1`–`part3`) because of
+upload size limits. Join them once after cloning, or regenerate the
+identical file with `python -m app.data_gen` (seed 42):
+
+```bash
+cat backend/data/synthetic_factory_load.csv.part1 \
+    backend/data/synthetic_factory_load.csv.part2 \
+    backend/data/synthetic_factory_load.csv.part3 \
+  > backend/data/synthetic_factory_load.csv
+```
+
 ### Docker (recommended)
 
 ```bash
